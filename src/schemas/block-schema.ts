@@ -1,6 +1,6 @@
 import * as z from 'zod/v4';
 
-import type { IBlock } from '../interfaces/block.interface.js';
+import type { IBlock } from '../interfaces/IBlock.js';
 
 /** Public block properties returned by tools and resources. */
 export const blockInfoSchema = z.object({

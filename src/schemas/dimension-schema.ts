@@ -1,6 +1,6 @@
 import * as z from 'zod/v4';
 
-import { EDimensionType } from '../enums/dimension-type.enum.js';
+import { EDimensionType } from '../enums/EDimensionType.js';
 
 /** Dimension selector that defaults to the overworld. */
 export const dimensionSchema = z

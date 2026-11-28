@@ -12,13 +12,11 @@ import {
   serializeSnapshot
 } from './serialized-snapshot.js';
 
-import type { EDimensionType } from '../../enums/dimension-type.enum.js';
-import type { IEntity } from '../../interfaces/entity.interface.js';
-import type { IPlacedBlock } from '../../interfaces/placed-block.interface.js';
-import type {
-  IWorldSnapshot,
-  IWorldStore
-} from '../../interfaces/world-store.interface.js';
+import type { EDimensionType } from '../../enums/EDimensionType.js';
+import type { IEntity } from '../../interfaces/IEntity.js';
+import type { IPlacedBlock } from '../../interfaces/IPlacedBlock.js';
+import type { IWorldSnapshot } from '../../interfaces/IWorldSnapshot.js';
+import type { IWorldStore } from '../../interfaces/IWorldStore.js';
 
 interface IStoredWorld {
   readonly blocks?: unknown;

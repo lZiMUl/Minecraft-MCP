@@ -1,6 +1,6 @@
-import { EBoundingBox } from '../enums/bounding-box.enum.js';
+import { EBoundingBox } from '../enums/EBoundingBox.js';
 
-import type { IDataEntry } from './data-entry.interface.js';
+import type { IDataEntry } from './IDataEntry.js';
 
 /** Block properties exposed by the registry and public schemas. */
 export interface IBlock extends IDataEntry {

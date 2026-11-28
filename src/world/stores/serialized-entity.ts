@@ -1,17 +1,15 @@
 import { WORLD_LIMITS } from '../../config/world-limits.js';
 import { getEntityTypeByName } from '../../data/entities.js';
-import { EEntityKind } from '../../enums/entity-kind.enum.js';
+import { EEntityKind } from '../../enums/EEntityKind.js';
 import {
   createEmptyInventory,
   normalizeInventory
 } from '../entity-inventory.js';
 
-import type { EDimensionType } from '../../enums/dimension-type.enum.js';
-import type { IEntity } from '../../interfaces/entity.interface.js';
-import type {
-  IEntityInventory,
-  IItemStack
-} from '../../interfaces/entity-inventory.interface.js';
+import type { EDimensionType } from '../../enums/EDimensionType.js';
+import type { IEntity } from '../../interfaces/IEntity.js';
+import type { IEntityInventory } from '../../interfaces/IEntityInventory.js';
+import type { IItemStack } from '../../interfaces/IItemStack.js';
 
 export interface ISerializedItemStack {
   readonly item: string;

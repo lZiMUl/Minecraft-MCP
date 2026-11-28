@@ -1,6 +1,6 @@
-import { EBoundingBox } from '../enums/bounding-box.enum.js';
+import { EBoundingBox } from '../enums/EBoundingBox.js';
 
-import type { IBlock } from '../interfaces/block.interface.js';
+import type { IBlock } from '../interfaces/IBlock.js';
 
 export const MINECRAFT_BLOCKS: readonly IBlock[] = [
   {

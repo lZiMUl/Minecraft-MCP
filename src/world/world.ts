@@ -3,10 +3,10 @@ import { toErrorMessage } from '../utils/error-message.js';
 import { logger } from '../utils/logger.js';
 import { SimulatedDimension } from './simulated-dimension.js';
 
-import type { EDimensionType } from '../enums/dimension-type.enum.js';
-import type { IDimension } from '../interfaces/dimension.interface.js';
-import type { IEntity } from '../interfaces/entity.interface.js';
-import type { IWorldStore } from '../interfaces/world-store.interface.js';
+import type { EDimensionType } from '../enums/EDimensionType.js';
+import type { IDimension } from '../interfaces/IDimension.js';
+import type { IEntity } from '../interfaces/IEntity.js';
+import type { IWorldStore } from '../interfaces/IWorldStore.js';
 
 /**
  * One loaded world: every dimension plus the store that backs it.

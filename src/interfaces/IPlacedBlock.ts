@@ -1,5 +1,5 @@
-import type { BlockStates } from './block-states.interface.js';
-import type { IBlock } from './block.interface.js';
+import type { TBlockStates } from '../types/TBlockStates.js';
+import type { IBlock } from './IBlock.js';
 
 /** A block placed at a specific coordinate with optional states. */
 export interface IPlacedBlock {
@@ -7,5 +7,5 @@ export interface IPlacedBlock {
   readonly y: number;
   readonly z: number;
   readonly block: IBlock;
-  readonly states: BlockStates;
+  readonly states: TBlockStates;
 }

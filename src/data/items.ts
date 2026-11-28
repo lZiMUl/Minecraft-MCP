@@ -1,4 +1,4 @@
-import type { IItem } from '../interfaces/item.interface.js';
+import type { IItem } from '../interfaces/IItem.js';
 
 export const MINECRAFT_ITEMS: readonly IItem[] = [
   {

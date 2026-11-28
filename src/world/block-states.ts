@@ -1,6 +1,6 @@
-import type { BlockStates } from '../interfaces/block-states.interface.js';
+import type { TBlockStates } from '../types/TBlockStates.js';
 
-export const EMPTY_BLOCK_STATES: BlockStates = Object.freeze({});
+export const EMPTY_BLOCK_STATES: TBlockStates = Object.freeze({});
 
 const MAX_STATE_NAME_LENGTH = 64;
 const MAX_STATE_VALUE_LENGTH = 64;
@@ -45,7 +45,9 @@ export function compareStateNames(a: string, b: string): number {
 }
 
 /** Return true when a state map contains no own properties. */
-export function isEmptyStates(states: BlockStates | null | undefined): boolean {
+export function isEmptyStates(
+  states: TBlockStates | null | undefined
+): boolean {
   if (!states) {
     return true;
   }
@@ -59,8 +61,8 @@ export function isEmptyStates(states: BlockStates | null | undefined): boolean {
 
 /** Drop unsafe entries, lower-case everything and sort keys for stable output. */
 export function normalizeStates(
-  states: BlockStates | null | undefined
-): BlockStates {
+  states: TBlockStates | null | undefined
+): TBlockStates {
   if (!states || isEmptyStates(states)) {
     return EMPTY_BLOCK_STATES;
   }
@@ -81,7 +83,7 @@ export function normalizeStates(
 }
 
 /** Compare two normalized state maps without allocating a sorted copy. */
-export function sameStates(a: BlockStates, b: BlockStates): boolean {
+export function sameStates(a: TBlockStates, b: TBlockStates): boolean {
   const entries = Object.entries(a);
   return (
     entries.length === Object.keys(b).length &&
@@ -90,7 +92,7 @@ export function sameStates(a: BlockStates, b: BlockStates): boolean {
 }
 
 /** Format states the way Minecraft does: `[facing=south,half=bottom]`. */
-export function formatStates(states: BlockStates): string {
+export function formatStates(states: TBlockStates): string {
   const entries = Object.entries(states).sort(([a], [b]) =>
     compareStateNames(a, b)
   );

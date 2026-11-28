@@ -1,10 +1,8 @@
 import { getItemByName } from '../data/items.js';
-import { EInventorySection } from '../enums/inventory-section.enum.js';
+import { EInventorySection } from '../enums/EInventorySection.js';
 
-import type {
-  IEntityInventory,
-  IItemStack
-} from '../interfaces/entity-inventory.interface.js';
+import type { IEntityInventory } from '../interfaces/IEntityInventory.js';
+import type { IItemStack } from '../interfaces/IItemStack.js';
 
 /** Number of hotbar slots available to every entity and player. */
 export const HOTBAR_SLOT_COUNT = 9;

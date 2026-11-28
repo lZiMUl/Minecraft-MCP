@@ -1,11 +1,9 @@
 import { WORLD_LIMITS } from '../../config/world-limits.js';
 import { serializeSnapshot } from './serialized-snapshot.js';
 
-import type { EDimensionType } from '../../enums/dimension-type.enum.js';
-import type {
-  IWorldSnapshot,
-  IWorldStore
-} from '../../interfaces/world-store.interface.js';
+import type { EDimensionType } from '../../enums/EDimensionType.js';
+import type { IWorldSnapshot } from '../../interfaces/IWorldSnapshot.js';
+import type { IWorldStore } from '../../interfaces/IWorldStore.js';
 
 /** Volatile store used by tests and by `MCP_WORLD_STORAGE=memory`. */
 export class MemoryWorldStore implements IWorldStore {

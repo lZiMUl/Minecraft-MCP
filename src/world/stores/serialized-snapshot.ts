@@ -1,9 +1,9 @@
 import { toSerialized } from './serialized-block.js';
 import { toSerializedEntity } from './serialized-entity.js';
 
-import type { EDimensionType } from '../../enums/dimension-type.enum.js';
-import type { IPlacedBlock } from '../../interfaces/placed-block.interface.js';
-import type { IWorldSnapshot } from '../../interfaces/world-store.interface.js';
+import type { EDimensionType } from '../../enums/EDimensionType.js';
+import type { IPlacedBlock } from '../../interfaces/IPlacedBlock.js';
+import type { IWorldSnapshot } from '../../interfaces/IWorldSnapshot.js';
 
 /** Current on-disk snapshot format. Older formats remain loadable. */
 export const SNAPSHOT_FORMAT = 'lzimul:minecraft/dimension';
