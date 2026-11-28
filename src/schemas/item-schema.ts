@@ -1,6 +1,6 @@
 import * as z from 'zod/v4';
 
-import type { IItem } from '../interfaces/item.interface.js';
+import type { IItem } from '../interfaces/IItem.js';
 
 /** Public item properties; optional fields are omitted when unavailable. */
 export const itemInfoSchema = z.object({

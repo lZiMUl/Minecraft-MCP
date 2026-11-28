@@ -1,8 +1,8 @@
 import { getBlockByName } from '../../data/blocks.js';
 import { isEmptyStates, normalizeStates } from '../block-states.js';
 
-import type { IPlacedBlock } from '../../interfaces/placed-block.interface.js';
-import type { BlockStates } from '../../interfaces/block-states.interface.js';
+import type { IPlacedBlock } from '../../interfaces/IPlacedBlock.js';
+import type { TBlockStates } from '../../types/TBlockStates.js';
 
 /** JSON shape used by the file store when persisting placed blocks. */
 export interface ISerializedBlock {
@@ -10,7 +10,7 @@ export interface ISerializedBlock {
   readonly y: number;
   readonly z: number;
   readonly block: string;
-  readonly states?: BlockStates;
+  readonly states?: TBlockStates;
 }
 
 /** Convert a placed block to its compact snapshot representation. */
@@ -31,7 +31,7 @@ export function toSerialized(placed: IPlacedBlock): ISerializedBlock {
 }
 
 /** Read and sanitize a persisted state map. */
-function readStates(value: unknown): BlockStates {
+function readStates(value: unknown): TBlockStates {
   if (typeof value !== 'object' || value === null || Array.isArray(value)) {
     return {};
   }

@@ -3,8 +3,8 @@ import * as z from 'zod/v4';
 
 import { WORLD_LIMITS } from '../config/world-limits.js';
 import { getEntityTypeByName } from '../data/entities.js';
-import { EInventorySection } from '../enums/inventory-section.enum.js';
-import { EMoveDirection } from '../enums/move-direction.enum.js';
+import { EInventorySection } from '../enums/EInventorySection.js';
+import { EMoveDirection } from '../enums/EMoveDirection.js';
 import { blockPositionShape } from '../schemas/coordinate-schema.js';
 import { dimensionField } from '../schemas/dimension-schema.js';
 import {
@@ -27,9 +27,9 @@ import {
 import { parseItemSpec } from '../world/item-spec.js';
 import { coordinateRangeError, toolError } from './result.js';
 
-import type { IEntity } from '../interfaces/entity.interface.js';
-import type { IItemStack } from '../interfaces/entity-inventory.interface.js';
-import type { IEntityType } from '../interfaces/entity-type.interface.js';
+import type { IEntity } from '../interfaces/IEntity.js';
+import type { IItemStack } from '../interfaces/IItemStack.js';
+import type { IEntityType } from '../interfaces/IEntityType.js';
 import type { World } from '../world/world.js';
 
 const entityIdSchema = z

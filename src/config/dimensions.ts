@@ -1,6 +1,6 @@
-import { EDimensionType } from '../enums/dimension-type.enum.js';
+import { EDimensionType } from '../enums/EDimensionType.js';
 
-import type { IDimension } from '../interfaces/dimension.interface.js';
+import type { IDimension } from '../interfaces/IDimension.js';
 
 /** Static definitions for the three simulated dimensions. */
 export const DIMENSIONS: readonly IDimension[] = [

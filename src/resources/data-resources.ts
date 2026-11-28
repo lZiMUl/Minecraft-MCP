@@ -2,7 +2,7 @@ import type { McpServer } from '@modelcontextprotocol/server';
 
 import { errorResource } from './error-content.js';
 
-import type { IDataEntry } from '../interfaces/data-entry.interface.js';
+import type { IDataEntry } from '../interfaces/IDataEntry.js';
 
 /**
  * Serialize a registry entry once and reuse the string for every read. The

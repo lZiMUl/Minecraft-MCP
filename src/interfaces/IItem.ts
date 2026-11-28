@@ -1,4 +1,4 @@
-import type { IDataEntry } from './data-entry.interface.js';
+import type { IDataEntry } from './IDataEntry.js';
 
 /** Item properties from the generated registry. */
 export interface IItem extends IDataEntry {

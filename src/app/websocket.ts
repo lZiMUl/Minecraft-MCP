@@ -6,12 +6,10 @@ import { dimensionState } from '../resources/dimension-resources.js';
 import { World } from '../world/world.js';
 
 import type { IWebSocketConfig } from '../config/websocket.js';
-import type {
-  IToolCallEvent,
-  IWebSocketClientMessage,
-  IWebSocketServerMessage,
-  IWorldSnapshotMessage
-} from '../interfaces/websocket.interface.js';
+import type { IToolCallEvent } from '../interfaces/IToolCallEvent.js';
+import type { IWorldSnapshotMessage } from '../interfaces/IWorldSnapshotMessage.js';
+import type { TWebSocketClientMessage } from '../types/TWebSocketClientMessage.js';
+import type { TWebSocketServerMessage } from '../types/TWebSocketServerMessage.js';
 
 /**
  * Delay before the initial world snapshot is pushed on connect.
@@ -58,7 +56,7 @@ function sendText(socket: WebSocket, text: string): void {
 }
 
 /** Serialize a payload and send it to one socket. */
-function sendObject(socket: WebSocket, payload: IWebSocketServerMessage): void {
+function sendObject(socket: WebSocket, payload: TWebSocketServerMessage): void {
   try {
     sendText(socket, JSON.stringify(payload));
   } catch (error) {
@@ -67,7 +65,7 @@ function sendObject(socket: WebSocket, payload: IWebSocketServerMessage): void {
 }
 
 /** Narrow a parsed JSON value to a supported client control message. */
-function isClientMessage(value: unknown): value is IWebSocketClientMessage {
+function isClientMessage(value: unknown): value is TWebSocketClientMessage {
   if (typeof value !== 'object' || value === null) {
     return false;
   }

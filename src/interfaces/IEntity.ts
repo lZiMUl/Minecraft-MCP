@@ -1,7 +1,7 @@
-import type { EEntityKind } from '../enums/entity-kind.enum.js';
-import type { EDimensionType } from '../enums/dimension-type.enum.js';
-import type { IEntityInventory } from './entity-inventory.interface.js';
-import type { IEntityType } from './entity-type.interface.js';
+import type { EEntityKind } from '../enums/EEntityKind.js';
+import type { EDimensionType } from '../enums/EDimensionType.js';
+import type { IEntityInventory } from './IEntityInventory.js';
+import type { IEntityType } from './IEntityType.js';
 
 /** One entity or player stored in a dimension. */
 export interface IEntity {

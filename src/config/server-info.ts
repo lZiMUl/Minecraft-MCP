@@ -2,7 +2,7 @@ import { MINECRAFT_BLOCK_COUNT } from '../data/blocks.js';
 import { MINECRAFT_ENTITY_COUNT } from '../data/entities.js';
 import { MINECRAFT_ITEM_COUNT } from '../data/items.js';
 import { MINECRAFT_DATA_VERSION } from '../data/version.js';
-import { EIconTheme } from '../enums/icon-theme.enum.js';
+import { EIconTheme } from '../enums/EIconTheme.js';
 
 /** Metadata advertised to MCP clients during discovery. */
 export const SERVER_INFO = {

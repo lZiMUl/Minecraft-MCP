@@ -1,6 +1,6 @@
 import { getItemByName } from '../data/items.js';
 
-import type { IItem } from '../interfaces/item.interface.js';
+import type { IItem } from '../interfaces/IItem.js';
 
 /** Result of resolving an item id against the generated registry. */
 export type ItemSpecResult =

@@ -3,9 +3,9 @@ import { randomUUID } from 'node:crypto';
 import { WORLD_LIMITS } from '../config/world-limits.js';
 import { getBlockByName, MINECRAFT_BLOCKS } from '../data/blocks.js';
 import { getEntityTypeByName } from '../data/entities.js';
-import { EEntityKind } from '../enums/entity-kind.enum.js';
-import { EInventorySection } from '../enums/inventory-section.enum.js';
-import { EMoveDirection } from '../enums/move-direction.enum.js';
+import { EEntityKind } from '../enums/EEntityKind.js';
+import { EInventorySection } from '../enums/EInventorySection.js';
+import { EMoveDirection } from '../enums/EMoveDirection.js';
 import { toErrorMessage } from '../utils/error-message.js';
 import { logger } from '../utils/logger.js';
 import {
@@ -24,17 +24,15 @@ import {
   withInventorySlot
 } from './entity-inventory.js';
 
-import type { IBlock } from '../interfaces/block.interface.js';
-import type { BlockStates } from '../interfaces/block-states.interface.js';
-import type { IDimension } from '../interfaces/dimension.interface.js';
-import type { IEntity } from '../interfaces/entity.interface.js';
-import type { IItemStack } from '../interfaces/entity-inventory.interface.js';
-import type { IEntityType } from '../interfaces/entity-type.interface.js';
-import type { IPlacedBlock } from '../interfaces/placed-block.interface.js';
-import type {
-  IWorldSnapshot,
-  IWorldStore
-} from '../interfaces/world-store.interface.js';
+import type { IBlock } from '../interfaces/IBlock.js';
+import type { TBlockStates } from '../types/TBlockStates.js';
+import type { IDimension } from '../interfaces/IDimension.js';
+import type { IEntity } from '../interfaces/IEntity.js';
+import type { IItemStack } from '../interfaces/IItemStack.js';
+import type { IEntityType } from '../interfaces/IEntityType.js';
+import type { IPlacedBlock } from '../interfaces/IPlacedBlock.js';
+import type { IWorldSnapshot } from '../interfaces/IWorldSnapshot.js';
+import type { IWorldStore } from '../interfaces/IWorldStore.js';
 
 const AIR: IBlock = getBlockByName('air') ?? MINECRAFT_BLOCKS[0];
 
@@ -276,7 +274,7 @@ export class SimulatedDimension {
     return this.blocks.get(coordinateKey(x, y, z))?.block ?? AIR;
   }
 
-  getStates(x: number, y: number, z: number): BlockStates {
+  getStates(x: number, y: number, z: number): TBlockStates {
     return (
       this.blocks.get(coordinateKey(x, y, z))?.states ?? EMPTY_BLOCK_STATES
     );
@@ -287,7 +285,7 @@ export class SimulatedDimension {
     x: number,
     y: number,
     z: number
-  ): { readonly block: IBlock; readonly states: BlockStates } {
+  ): { readonly block: IBlock; readonly states: TBlockStates } {
     const placed = this.blocks.get(coordinateKey(x, y, z));
     return placed
       ? { block: placed.block, states: placed.states }
@@ -605,7 +603,7 @@ export class SimulatedDimension {
     y: number,
     z: number,
     block: IBlock,
-    states: BlockStates = EMPTY_BLOCK_STATES
+    states: TBlockStates = EMPTY_BLOCK_STATES
   ): IBlock {
     const key = coordinateKey(x, y, z);
     const existing = this.blocks.get(key);

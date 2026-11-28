@@ -1,7 +1,7 @@
 import * as z from 'zod/v4';
 
-import { EEntityKind } from '../enums/entity-kind.enum.js';
-import { EInventorySection } from '../enums/inventory-section.enum.js';
+import { EEntityKind } from '../enums/EEntityKind.js';
+import { EInventorySection } from '../enums/EInventorySection.js';
 import {
   HOTBAR_SLOT_COUNT,
   INVENTORY_SLOT_COUNT,
@@ -10,8 +10,8 @@ import {
   TOTAL_SLOT_COUNT
 } from '../world/entity-inventory.js';
 
-import type { IEntity } from '../interfaces/entity.interface.js';
-import type { IItemStack } from '../interfaces/entity-inventory.interface.js';
+import type { IEntity } from '../interfaces/IEntity.js';
+import type { IItemStack } from '../interfaces/IItemStack.js';
 
 /** One non-empty inventory stack. */
 export const itemStackSchema = z.object({
