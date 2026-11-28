@@ -11,6 +11,7 @@ import { logger } from './utils/logger.js';
 import { createWorldStore } from './world/stores/index.js';
 import { World } from './world/world.js';
 
+import type { ICreateServerOptions } from './interfaces/ICreateServerOptions.js';
 import type { IWebSocketService } from './app/websocket.js';
 
 async function main(): Promise<void> {
@@ -31,17 +32,20 @@ async function main(): Promise<void> {
     );
   }
 
-  const handle = serveStdio(
-    () =>
-      createServer(world, wsService ? { onToolCall: wsService.broadcast } : {}),
-    {
-      // This project targets MCP 2026-07-28 only: do not serve the legacy
-      // 2025-era `initialize` handshake. Modern clients start with
-      // `server/discover` or send any request with the per-request `_meta`
-      // envelope.
-      legacy: 'reject'
-    }
-  );
+  const serverOptions: ICreateServerOptions = {
+    supportedProtocolVersions: ['2025-11-25', '2026-07-28']
+  };
+  const finalServerOptions: ICreateServerOptions = wsService
+    ? { ...serverOptions, onToolCall: wsService.broadcast }
+    : serverOptions;
+
+  const handle = serveStdio(() => createServer(world, finalServerOptions), {
+    // Serve both protocol eras: legacy 2025-11-25 clients negotiate through
+    // the traditional `initialize` handshake, while modern clients start
+    // with `server/discover` or send any request with the per-request
+    // `_meta` envelope (negotiating 2026-07-28).
+    legacy: 'serve'
+  });
 
   let shuttingDown = false;
   const shutdown = async (exitCode: number): Promise<void> => {
