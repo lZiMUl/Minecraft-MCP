@@ -33,17 +33,6 @@ const INITIAL_SNAPSHOT_DELAY_MS = 25;
  */
 const INITIAL_SNAPSHOT_DELAY_MS = 25;
 
-/**
- * Delay before the initial world snapshot is pushed on connect.
- *
- * Writing the snapshot in the same tick as the HTTP upgrade response lets
- * both writes reach the client in a single TCP read; the `ws` client then
- * emits `open` and `message` back-to-back, so a client that awaits `open`
- * before attaching its message listener silently loses the snapshot. One
- * short tick guarantees the snapshot arrives in its own read.
- */
-const INITIAL_SNAPSHOT_DELAY_MS = 25;
-
 /** Handle for the live WebSocket fan-out service. */
 export interface IWebSocketService {
   /** Broadcast a tool-call event to every connected client. */
