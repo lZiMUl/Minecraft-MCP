@@ -9,7 +9,13 @@ import markdown from '@eslint/markdown';
 
 export default defineConfig([
   {
-    ignores: ['**/package-lock.json', 'build/**', 'lib/**', 'docs/**']
+    ignores: [
+      '**/package-lock.json',
+      'build/**',
+      'lib/**',
+      'docs/**',
+      '.agents/**'
+    ]
   },
   {
     files: ['**/*.{ts,mts,cts}'],

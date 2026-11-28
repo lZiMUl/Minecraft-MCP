@@ -8,7 +8,7 @@
  * entity inventories and dimension state counts.
  */
 import { spawn } from "node:child_process";
-import { mkdtemp, rm } from "node:fs/promises";
+import { mkdtemp, readFile, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -19,6 +19,9 @@ import { MINECRAFT_ITEM_COUNT } from "../build/data/items.js";
 import { clientEnvelope, PROTOCOL_VERSION } from "./protocol.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const { version: PACKAGE_VERSION } = JSON.parse(
+  await readFile(path.join(root, "package.json"), "utf8"),
+);
 const EXPECTED_RESOURCES =
   MINECRAFT_BLOCK_COUNT + MINECRAFT_ITEM_COUNT + MINECRAFT_ENTITY_COUNT + 7;
 const dataDir = await mkdtemp(path.join(tmpdir(), "lzimul-exhaustive-"));
@@ -868,7 +871,11 @@ async function main() {
     discovered?.resultType,
   );
   check("server title", serverInfo?.title === "lZiMUl Minecraft MCP");
-  check("server version", serverInfo?.version === "1.0.7", serverInfo?.version);
+  check(
+    "server version matches package.json",
+    serverInfo?.version === PACKAGE_VERSION,
+    serverInfo?.version,
+  );
   check(
     "server description contains registry counts",
     serverInfo?.description?.includes(
