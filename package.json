@@ -1,7 +1,7 @@
 {
   "name": "@lzimul/minecraft-mcp",
   "description": "Minecraft Model Context Protocol (MCP) Server",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "mcpName": "io.github.lZiMUl/minecraft-mcp",
   "author": {
     "name": "lZiMUl",
@@ -40,7 +40,8 @@
     "start": "node .",
     "lint": "npx eslint .",
     "lint:fix": "npx eslint . --fix",
-    "build": "npm run lint:fix && npx tsc -p ./tsconfig.json && npm run typedoc",
+    "build": "npm run lint:fix && npx tsc -p ./tsconfig.json",
+    "typecheck": "npx tsc --noEmit",
     "typedoc": "npx typedoc --options ./typedoc.json",
     "dev": "npm run build && npm run start",
     "generate-data": "node ./scripts/generate-data.mjs",
