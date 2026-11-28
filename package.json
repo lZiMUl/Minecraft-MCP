@@ -1,7 +1,7 @@
 {
   "name": "@lzimul/minecraft-mcp",
   "description": "Minecraft Model Context Protocol (MCP) Server",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "mcpName": "io.github.lZiMUl/minecraft-mcp",
   "author": {
     "name": "lZiMUl",
