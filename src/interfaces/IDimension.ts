@@ -1,4 +1,4 @@
-import { EDimensionType } from '../enums/dimension-type.enum.js';
+import { EDimensionType } from '../enums/EDimensionType.js';
 
 /** Static metadata for one simulated dimension. */
 export interface IDimension {

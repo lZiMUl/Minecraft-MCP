@@ -5,12 +5,12 @@ import {
   normalizeStates
 } from './block-states.js';
 
-import type { IBlock } from '../interfaces/block.interface.js';
-import type { BlockStates } from '../interfaces/block-states.interface.js';
+import type { IBlock } from '../interfaces/IBlock.js';
+import type { TBlockStates } from '../types/TBlockStates.js';
 
 /** Result of resolving a block id and its optional state list. */
 export type BlockSpecResult =
-  | { readonly ok: true; readonly block: IBlock; readonly states: BlockStates }
+  | { readonly ok: true; readonly block: IBlock; readonly states: TBlockStates }
   | { readonly ok: false; readonly error: string };
 
 /** Full block spec: optional namespace, block name and optional `[states]`. */

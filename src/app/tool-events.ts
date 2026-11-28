@@ -3,12 +3,10 @@ import type { McpServer } from '@modelcontextprotocol/server';
 import { toErrorMessage } from '../utils/error-message.js';
 import { logger } from '../utils/logger.js';
 
-import type {
-  IToolCallEvent,
-  ToolCallListener
-} from '../interfaces/websocket.interface.js';
+import type { IToolCallEvent } from '../interfaces/IToolCallEvent.js';
+import type { TToolCallListener } from '../types/TToolCallListener.js';
 
-export type { IToolCallEvent, ToolCallListener };
+export type { IToolCallEvent, TToolCallListener };
 
 /**
  * Structural callback shape we intercept. The real SDK callback is narrower,
@@ -56,7 +54,7 @@ function extractErrorMessage(result: unknown): string {
 }
 
 /** Publish an event without ever letting an observer failure escape. */
-function safeNotify(listener: ToolCallListener, event: IToolCallEvent): void {
+function safeNotify(listener: TToolCallListener, event: IToolCallEvent): void {
   try {
     listener(event);
   } catch (error) {
@@ -70,7 +68,7 @@ function safeNotify(listener: ToolCallListener, event: IToolCallEvent): void {
  */
 export function instrumentToolCalls(
   server: McpServer,
-  listener: ToolCallListener
+  listener: TToolCallListener
 ): void {
   const host = server as unknown as { registerTool: InterceptedRegistrar };
   const original = host.registerTool.bind(server) as InterceptedRegistrar;

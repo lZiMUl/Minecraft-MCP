@@ -98,12 +98,10 @@ try {
 }
 
 // Public WebSocket protocol types for clients importing the package.
-export type {
-  IDimensionSnapshot,
-  ISnapshotPlacedBlock,
-  IToolCallEvent,
-  IWebSocketClientMessage,
-  IWebSocketServerMessage,
-  IWorldSnapshotMessage,
-  ToolCallListener
-} from './interfaces/websocket.interface.js';
+export type { IDimensionSnapshot } from './interfaces/IDimensionSnapshot.js';
+export type { ISnapshotPlacedBlock } from './interfaces/ISnapshotPlacedBlock.js';
+export type { IToolCallEvent } from './interfaces/IToolCallEvent.js';
+export type { IWorldSnapshotMessage } from './interfaces/IWorldSnapshotMessage.js';
+export type { TWebSocketClientMessage } from './types/TWebSocketClientMessage.js';
+export type { TWebSocketServerMessage } from './types/TWebSocketServerMessage.js';
+export type { TToolCallListener } from './types/TToolCallListener.js';

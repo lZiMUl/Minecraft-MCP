@@ -1,4 +1,4 @@
-import type { IEntityType } from '../interfaces/entity-type.interface.js';
+import type { IEntityType } from '../interfaces/IEntityType.js';
 
 export const MINECRAFT_ENTITY_TYPES: readonly IEntityType[] = [
   {

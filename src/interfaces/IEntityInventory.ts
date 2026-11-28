@@ -1,8 +1,4 @@
-/** A single non-empty item stack. */
-export interface IItemStack {
-  readonly item: string;
-  readonly count: number;
-}
+import type { IItemStack } from './IItemStack.js';
 
 /** The 9-slot hotbar plus the 27-slot backpack. */
 export interface IEntityInventory {

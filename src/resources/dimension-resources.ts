@@ -5,8 +5,8 @@ import { toEntityInfo } from '../schemas/entity-schema.js';
 import { World } from '../world/world.js';
 import { errorResource } from './error-content.js';
 
-import type { IDimension } from '../interfaces/dimension.interface.js';
-import type { IDimensionSnapshot } from '../interfaces/websocket.interface.js';
+import type { IDimension } from '../interfaces/IDimension.js';
+import type { IDimensionSnapshot } from '../interfaces/IDimensionSnapshot.js';
 
 /** Compact dimension row used by the dimensions index. */
 function dimensionSummary(

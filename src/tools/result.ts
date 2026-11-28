@@ -1,4 +1,4 @@
-import type { IDimension } from '../interfaces/dimension.interface.js';
+import type { IDimension } from '../interfaces/IDimension.js';
 
 /** Build a tool result that reports a readable failure. */
 export function toolError(message: string): {
