@@ -93,7 +93,7 @@
     "eslint-plugin-prettier": "^5.5.7",
     "globals": "^17.14.0",
     "jiti": "^2.7.0",
-    "prettier": "^3.10.1",
+    "prettier": "^3.10.2",
     "tslib": "^2.9.1",
     "typedoc": "^0.28.20",
     "typescript": "^6.0.3",
